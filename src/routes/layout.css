@@ -1,0 +1,323 @@
+@import 'tailwindcss';
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ===== Tailwind v4.1 Theme Configuration ===== */
+@theme {
+	/* Cosmic Color Palette */
+	--color-cosmic-bg: #030712;
+	--color-cosmic-surface: #111827;
+	--color-cosmic-surface-light: #1F2937;
+	--color-cosmic-border: rgba(255, 255, 255, 0.1);
+
+	/* Primary Colors */
+	--color-primary: #6366F1;
+	--color-primary-glow: #818CF8;
+	--color-secondary: #8B5CF6;
+	--color-cosmic-purple: #A855F7;
+	--color-star-gold: #FBBF24;
+
+	/* Text Colors */
+	--color-text-primary: #F9FAFB;
+	--color-text-secondary: #9CA3AF;
+	--color-text-muted: #6B7280;
+
+	/* Fonts */
+	--font-heading: 'Outfit', system-ui, sans-serif;
+	--font-body: 'Inter', system-ui, sans-serif;
+	--font-accent: 'Space Grotesk', system-ui, sans-serif;
+
+	/* Animations */
+	--animate-fade-in: fade-in 0.8s ease-out forwards;
+	--animate-fade-in-up: fade-in-up 0.8s ease-out forwards;
+	--animate-float: float 6s ease-in-out infinite;
+	--animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+	--animate-twinkle: twinkle 3s ease-in-out infinite;
+	--animate-slide-in: slide-in 0.3s ease-out forwards;
+}
+
+/* ===== Keyframe Animations ===== */
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes fade-in-up {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-20px);
+	}
+}
+
+@keyframes pulse-glow {
+	0%,
+	100% {
+		box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+	}
+	50% {
+		box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+	}
+}
+
+@keyframes twinkle {
+	0%,
+	100% {
+		opacity: 0.3;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+@keyframes slide-in {
+	from {
+		transform: translateX(100%);
+	}
+	to {
+		transform: translateX(0);
+	}
+}
+
+@keyframes scroll-down {
+	0% {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	50% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
+
+/* ===== Base Styles ===== */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: var(--font-body);
+	background-color: var(--color-cosmic-bg);
+	color: var(--color-text-primary);
+	line-height: 1.6;
+	overflow-x: hidden;
+	min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+/* ===== Glassmorphism Utilities ===== */
+.glass {
+	background: rgba(17, 24, 39, 0.7);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-light {
+	background: rgba(255, 255, 255, 0.05);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+	background: linear-gradient(
+		135deg,
+		rgba(99, 102, 241, 0.1) 0%,
+		rgba(139, 92, 246, 0.05) 100%
+	);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+	border-color: rgba(99, 102, 241, 0.3);
+	box-shadow: 0 0 30px rgba(99, 102, 241, 0.15);
+	transform: translateY(-2px);
+}
+
+/* ===== Gradient Utilities ===== */
+.gradient-text {
+	background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.gradient-primary {
+	background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+}
+
+.gradient-cosmic {
+	background: linear-gradient(135deg, #030712 0%, #1e1b4b 50%, #030712 100%);
+}
+
+/* ===== Button Styles ===== */
+.btn-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0.75rem 1.5rem;
+	font-family: var(--font-heading);
+	font-weight: 600;
+	color: white;
+	background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+	border-radius: 9999px;
+	border: none;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	text-decoration: none;
+	box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.btn-primary:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+}
+
+.btn-secondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0.75rem 1.5rem;
+	font-family: var(--font-heading);
+	font-weight: 600;
+	color: var(--color-text-primary);
+	background: transparent;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 9999px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	text-decoration: none;
+}
+
+.btn-secondary:hover {
+	border-color: var(--color-primary);
+	background: rgba(99, 102, 241, 0.1);
+}
+
+/* ===== Section Utilities ===== */
+.section {
+	padding: 5rem 1.5rem;
+}
+
+.section-title {
+	font-size: 2.5rem;
+	font-weight: 800;
+	text-align: center;
+	margin-bottom: 1rem;
+}
+
+.section-subtitle {
+	color: var(--color-text-secondary);
+	text-align: center;
+	max-width: 600px;
+	margin: 0 auto 3rem;
+}
+
+/* ===== Cosmic Background ===== */
+.cosmic-bg {
+	position: relative;
+	background: radial-gradient(ellipse at top, #1e1b4b 0%, #030712 50%, #030712 100%);
+}
+
+.cosmic-bg::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-image: radial-gradient(
+			2px 2px at 20px 30px,
+			rgba(255, 255, 255, 0.3),
+			transparent
+		),
+		radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.2), transparent),
+		radial-gradient(1px 1px at 90px 40px, rgba(255, 255, 255, 0.4), transparent),
+		radial-gradient(2px 2px at 130px 80px, rgba(255, 255, 255, 0.2), transparent),
+		radial-gradient(1px 1px at 160px 120px, rgba(255, 255, 255, 0.3), transparent);
+	background-size: 200px 200px;
+	animation: twinkle 4s ease-in-out infinite;
+	pointer-events: none;
+}
+
+/* ===== Scrollbar Styling ===== */
+::-webkit-scrollbar {
+	width: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--color-cosmic-bg);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-cosmic-surface-light);
+	border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-primary);
+}
+
+/* ===== Focus States ===== */
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 2px;
+}
+
+/* ===== Selection ===== */
+::selection {
+	background: rgba(99, 102, 241, 0.4);
+	color: white;
+}
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
